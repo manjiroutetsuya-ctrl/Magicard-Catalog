@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Catalog — Custom TCG Collection</title>
+  <meta name="description" content="Browse our exclusive collection of custom One Piece TCG, Pokemon, and Shonen Jump trading cards. SP, Manga Rare, Alt Art, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="24" height="32" rx="3" stroke="currentColor" stroke-width="2.5" fill="none"/>
+            <rect x="12" y="2" width="24" height="32" rx="3" stroke="currentColor" stroke-width="2.5" fill="rgba(255,255,255,0.1)"/>
+            <line x1="16" y1="10" x2="32" y2="10" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            <line x1="16" y1="14" x2="28" y2="14" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Card Catalog</h1>
+          <span class="logo-subtitle">Custom TCG Collection</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill">
+          <span class="stat-number" id="totalCards">0</span>
+          <span class="stat-label">Cards</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-number" id="totalCategories">0</span>
+          <span class="stat-label">Categories</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Filters -->
+  <section class="controls-section">
+    <div class="controls-inner">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search cards..." autocomplete="off">
+        <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all" id="filter-all">
+          <span class="filter-dot"></span>All
+        </button>
+        <button class="filter-btn" data-filter="One Piece TCG" id="filter-optcg">
+          <span class="filter-dot"></span>One Piece TCG
+        </button>
+        <button class="filter-btn" data-filter="Custom" id="filter-custom">
+          <span class="filter-dot"></span>Custom
+        </button>
+        <button class="filter-btn" data-filter="Shonen Jump" id="filter-shonen">
+          <span class="filter-dot"></span>Shonen Jump
+        </button>
+        <button class="filter-btn" data-filter="Pokemon" id="filter-pokemon">
+          <span class="filter-dot"></span>Pokemon
+        </button>
+      </div>
+      <div class="subtype-row" id="subtypeRow">
+        <button class="subtype-btn active" data-subtype="all">All Types</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card Grid -->
+  <main class="card-grid-section">
+    <div class="card-grid" id="cardGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="15" y="10" width="35" height="50" rx="5" opacity="0.3"/>
+        <rect x="30" y="20" width="35" height="50" rx="5" opacity="0.5"/>
+        <line x1="20" y1="60" x2="60" y2="20" stroke-width="2" opacity="0.6"/>
+      </svg>
+      <p>No cards match your search</p>
+      <span>Try a different keyword or filter</span>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <div class="lightbox-card-wrapper">
+        <img src="" alt="" id="lightboxImg" class="lightbox-img">
+      </div>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
+      <div class="lightbox-info">
+        <h3 id="lightboxName"></h3>
+        <div class="lightbox-badges">
+          <span class="badge badge-category" id="lightboxCategory"></span>
+          <span class="badge badge-subtype" id="lightboxSubtype"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Card Catalog &copy; 2026 — Custom TCG Collection</p>
+  </footer>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
